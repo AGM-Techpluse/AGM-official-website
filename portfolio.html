@@ -2105,6 +2105,23 @@
             .pf-hero {
                 padding: 6.5rem var(--space-6) 4rem;
             }
+            .pf-hero-visual {
+                padding-bottom: 0;
+            }
+            .pf-live-float {
+                position: static;
+                margin-top: var(--space-4);
+                padding: var(--space-4);
+            }
+            .pf-live-float-head {
+                font-size: 0.64rem;
+                gap: var(--space-2);
+                flex-wrap: wrap;
+            }
+            .pf-live-pill {
+                font-size: 0.68rem;
+                padding: 0.32rem 0.55rem;
+            }
             .pf-hero-metrics {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -2145,6 +2162,12 @@
         }
 
         @media (max-width: 480px) {
+            .pf-hero-photo-caption {
+                font-size: 0.62rem;
+                padding: 0.3rem 0.6rem;
+                top: var(--space-3);
+                left: var(--space-3);
+            }
             .footer-container {
                 grid-template-columns: 1fr;
                 padding: 0 var(--space-6) var(--space-10);
@@ -2231,7 +2254,7 @@
                             Real Software. Real People. <span class="pf-accent-pulse">Built to Scale.</span>
                         </h1>
                         <p class="pf-hero-sub">
-                            From payment infrastructure and multi-tenant academic SaaS to wholesale pharmaceutical logistics and retail POS—explore the live platforms engineered in-house by AGM Labs.
+                            Fintech rails, multi-tenant EdTech, wholesale pharma logistics, and retail POS—live platforms engineered in-house by AGM Labs.
                         </p>
                         <div class="pf-hero-actions">
                             <a href="#catalog" class="pf-btn-primary" id="magneticCta">
@@ -2331,7 +2354,7 @@
                         <h2>Live Websites &amp; Platforms</h2>
                     </div>
                     <p style="max-width:440px; color:var(--text-muted); font-size:var(--text-sm); line-height:1.65;">
-                        Filter by sector or toggle between our Photo Bento Showcase and Editorial Index view. Click any project to inspect its architecture or visit the live site.
+                        Filter by sector, switch Bento or Index view, and click any platform for details.
                     </p>
                 </div>
 
@@ -2369,7 +2392,7 @@
                         <h2>The People Behind<br>Every Line of Code.</h2>
                     </div>
                     <p>
-                        Great software isn't built in isolation. At AGM Labs in Yenagoa, our engineers, product designers, and ecosystem founders work side-by-side with merchants, educators, pharmacists, and students—turning real regional challenges into durable digital infrastructure.
+                        In Yenagoa, our engineers and designers partner directly with merchants, educators, pharmacists, and students to turn regional needs into durable software.
                     </p>
                 </div>
 
@@ -2424,7 +2447,7 @@
                         <span class="pf-eyebrow"><span class="pf-eyebrow-dot"></span> How We Build</span>
                         <h2>From Whiteboard<br>to Production.</h2>
                         <p>
-                            Every website and enterprise platform we ship follows a disciplined four-stage lifecycle—ensuring speed, security, and long-term maintainability from day one.
+                            Every platform follows a four-stage lifecycle built for speed, security, and long-term scale.
                         </p>
                         <div class="pf-process-progress" id="processProgress">
                             <div class="pf-prog-step active" data-step="0"><span class="pf-prog-bar"></span> 01 · Discovery &amp; Architecture</div>
@@ -2438,22 +2461,22 @@
                         <article class="pf-chapter active" data-chapter="0">
                             <div class="pf-chapter-num">01 / DISCOVERY &amp; ARCHITECTURE</div>
                             <h3>Domain Modeling Before Code</h3>
-                            <p>We map regulatory rules, multi-tenant boundaries, payment flows, and user journeys with your stakeholders before writing code—producing clear ERDs, API contracts, and security models.</p>
+                            <p>We map compliance rules, tenant boundaries, payment flows, and user journeys upfront—delivering clear ERDs, API contracts, and security models.</p>
                         </article>
                         <article class="pf-chapter" data-chapter="1">
                             <div class="pf-chapter-num">02 / INTERFACE CRAFT</div>
                             <h3>Human-First, Accessible Design</h3>
-                            <p>We craft crisp, high-contrast interfaces that feel fast and intuitive for real operators—whether a cashier on a tablet, a bursar reconciling fees, or a pharmacist ordering wholesale stock.</p>
+                            <p>Crisp, fast interfaces built for real operators—cashiers on tablets, bursars reconciling fees, and pharmacists managing wholesale stock.</p>
                         </article>
                         <article class="pf-chapter" data-chapter="2">
                             <div class="pf-chapter-num">03 / RESILIENT ENGINEERING</div>
                             <h3>Clean Code &amp; Battle-Tested Stacks</h3>
-                            <p>Using Laravel, NestJS, Go, React, PostgreSQL, and MySQL, we engineer idempotent payment handlers, strict RBAC layers, and modular services backed by automated testing.</p>
+                            <p>Built with Laravel, NestJS, Go, React, PostgreSQL, and MySQL—featuring idempotent payment handlers, strict RBAC, and automated tests.</p>
                         </article>
                         <article class="pf-chapter" data-chapter="3">
                             <div class="pf-chapter-num">04 / PRODUCTION &amp; SCALE</div>
                             <h3>Telemetry, Security &amp; Growth</h3>
-                            <p>We deploy with real-time monitoring, automated backups, and zero-downtime pipelines so your platform stays fast, reliable, and ready to scale across Nigeria and Africa.</p>
+                            <p>Real-time telemetry, automated backups, and zero-downtime pipelines keep every platform fast and ready to scale across Africa.</p>
                         </article>
                     </div>
                 </div>
@@ -2466,7 +2489,7 @@
             <div class="cta-content reveal">
                 <h4>Build With AGM Labs</h4>
                 <h2>Ready to Ship Your Next Platform?</h2>
-                <p>Whether you're launching a fintech gateway, digitising a school or pharmacy, or building custom enterprise software, our team in Bayelsa is ready to build with you.</p>
+                <p>Launching a fintech gateway, digitising an institution, or shipping custom software? Our Bayelsa team is ready.</p>
                 <div class="cta-buttons">
                     <a href="contact.html" class="cta-btn-primary">Start a Project <i class="bi bi-arrow-right"></i></a>
                     <a href="services.html" class="cta-btn-secondary">Explore Our Services <i class="bi bi-layers"></i></a>
@@ -2567,16 +2590,16 @@
                 image: 'assets/images/portfolio/tranzix-hero-img.jpg',
                 previewImage: 'assets/images/portfolio/tranzix-hero-img.jpg',
                 imageAlt: 'Tranzix payment gateway and Banking-as-a-Service web platform',
-                summary: 'Multi-merchant payment gateway, virtual account provisioning, automated split settlements, payouts, and KYB/KYC compliance workflows built for African businesses.',
+                summary: 'Multi-merchant payment gateway with virtual accounts, automated split settlements, payouts, and KYC/KYB compliance.',
                 metrics: [
                     { val: '99.98%', label: 'Core API Uptime' },
                     { val: '<180ms', label: 'Webhook Latency' },
                     { val: '100%', label: 'Idempotent Ledger' }
                 ],
                 stack: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'Anchor BaaS', 'Dojah KYC'],
-                challenge: 'Growing African businesses and SaaS platforms face fragmented settlement rails, manual reconciliation, and complex multi-party fee splits.',
+                challenge: 'African businesses face fragmented settlement rails, manual reconciliation, and complex multi-party fee splits.',
                 architecture: ['API Gateway', 'Idempotency Layer', 'Double-Entry Ledger', 'Anchor BaaS', 'Dojah KYC/KYB'],
-                outcome: 'Delivered a unified BaaS and payment orchestration platform enabling instant virtual account provisioning, automated merchant payouts, and compliant onboarding.',
+                outcome: 'Unified BaaS and payment orchestration delivering instant virtual accounts, automated payouts, and compliant onboarding.',
                 features: [
                     'Dynamic & static virtual account provisioning',
                     'Rule-based multi-party automated split settlements',
@@ -2598,16 +2621,16 @@
                 image: 'assets/images/portfolio/agmeducore-hero-img.jpg',
                 previewImage: 'assets/images/portfolio/agmeducore-hero-img.jpg',
                 imageAlt: 'AGMEduCore unified multi-campus school management web platform',
-                summary: 'Institution-isolated academic ERP powering K-12 schools, colleges, and universities with dynamic admission documents, automated Paystack fee splits, result processing, and student portals.',
+                summary: 'Multi-tenant academic ERP for K-12 and tertiary schools—admissions, Paystack fee splits, grading, and portals.',
                 metrics: [
                     { val: '14+', label: 'Active Campuses' },
                     { val: '18k+', label: 'Student Profiles' },
                     { val: '70%', label: 'Faster Fee Recon' }
                 ],
                 stack: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS', 'Paystack Splits'],
-                challenge: 'Schools and tertiary institutions relied on disconnected spreadsheets and paper receipts, leading to fee leakage and slow result publishing.',
+                challenge: 'Schools relied on fragmented spreadsheets and paper receipts, causing fee leakage and slow result publishing.',
                 architecture: ['Tenant Resolver', 'Isolated DB Schemas', 'Academic Engine', 'Paystack Splits', 'PDF Builder'],
-                outcome: 'Automated admissions, tuition collection, and transcript generation across multiple campuses with strict tenant data isolation.',
+                outcome: 'Automated admissions, tuition splits, and transcripts across campuses with strict tenant data isolation.',
                 features: [
                     'Strict multi-tenant isolation per institution',
                     'Automated tuition invoicing & Paystack fee splits',
@@ -2629,16 +2652,16 @@
                 image: 'assets/images/portfolio/famatex-flag-img.jpg',
                 previewImage: 'assets/images/portfolio/famatex-flag-img.jpg',
                 imageAlt: 'Famatex Pharmaceuticals Ltd nationwide wholesale distribution platform',
-                summary: 'NAFDAC/PCN-compliant wholesale pharmaceutical e-commerce engine with batch inventory control, minimum order quantities, KYB pharmacy onboarding, and OTP verification.',
+                summary: 'NAFDAC/PCN-compliant B2B pharma portal with batch/expiry control, MOQ rules, pharmacy KYB, and OTP auth.',
                 metrics: [
                     { val: '100%', label: 'Batch Traceability' },
                     { val: '240+', label: 'Verified Pharmacies' },
                     { val: '38%', label: 'Reorder Lift' }
                 ],
                 stack: ['Custom PHP MVC', 'MySQL', 'JavaScript', 'OTP Auth'],
-                challenge: 'Licensed pharmaceutical distributors required strict regulatory buyer verification alongside automated batch/expiry tracking and MOQ enforcement.',
+                challenge: 'Distributors needed strict buyer licensing checks alongside batch/expiry control and minimum order enforcement.',
                 architecture: ['KYB License Gate', 'OTP Auth Layer', 'FEFO Batch Engine', 'MOQ Cart Engine', 'Dispatch Tracker'],
-                outcome: 'Streamlined wholesale ordering for verified pharmacies while eliminating expired stock losses through automated batch visibility.',
+                outcome: 'Streamlined verified pharmacy ordering while eliminating expired-stock loss via automated batch tracking.',
                 features: [
                     'NAFDAC/PCN license upload & KYB approval',
                     'Batch-level expiry & FEFO inventory control',
@@ -2660,16 +2683,16 @@
                 image: 'assets/images/portfolio/afprospos-hero-img.jpg',
                 previewImage: 'assets/images/portfolio/afprospos-hero-img.jpg',
                 imageAlt: 'AfProsPOS device diagnosis, repair tracking, and retail POS web platform',
-                summary: 'High-speed retail point-of-sale, device repair lifecycle tracking, inter-branch transfers, and central warehouse inventory control built on DDD and CQRS-lite.',
+                summary: 'High-speed multi-branch POS, repair lifecycle tracker, and warehouse inventory suite on DDD/CQRS-lite.',
                 metrics: [
                     { val: '8+', label: 'Synced Branches' },
                     { val: '0.4s', label: 'Checkout Speed' },
                     { val: '99.4%', label: 'Stock Accuracy' }
                 ],
                 stack: ['Laravel', 'DDD/CQRS-lite', 'MySQL', 'Alpine.js', 'Tailwind CSS'],
-                challenge: 'Multi-branch electronics retailers struggled with stock shrinkage, untracked customer repair devices, and slow end-of-day reconciliation.',
+                challenge: 'Electronics retailers faced stock shrinkage, untracked repair devices, and slow end-of-day reconciliation.',
                 architecture: ['DDD Domain Core', 'CQRS-lite Handlers', 'Central Warehouse', 'Repair FSM', 'Branch Sync'],
-                outcome: 'Unified retail checkout, workshop repair tickets, and multi-branch inventory transfers into a single lightning-fast operational suite.',
+                outcome: 'Unified retail checkout, workshop repair tickets, and branch inventory transfers into one fast suite.',
                 features: [
                     'High-speed barcode & IMEI/serial-number POS',
                     'End-to-end device repair intake & status tracking',
@@ -2691,16 +2714,16 @@
                 image: 'assets/images/portfolio/agmacademy-hero-img.jpg',
                 previewImage: 'assets/images/portfolio/agmacademy-hero-img.jpg',
                 imageAlt: 'AGM Academy tech learning and cohort training web platform',
-                summary: 'Cohort-based tech education portal equipping youths across Bayelsa and the South-South with software engineering, AI, and no-code career pathways.',
+                summary: 'Cohort-based tech learning portal training Bayelsa and South-South youths in software, AI, and no-code.',
                 metrics: [
                     { val: '1,000+', label: 'Youths Reached' },
                     { val: '6 Tracks', label: 'Career Pathways' },
                     { val: '100%', label: 'Project-Based' }
                 ],
                 stack: ['Full-Stack Web', 'Cohort LMS', 'Certification Engine', 'Tailwind CSS'],
-                challenge: 'Aspiring developers in the South-South needed structured, practical mentorship and verifiable certifications rather than fragmented tutorials.',
+                challenge: 'Aspiring builders in the South-South needed structured mentorship and verifiable credentials over ad-hoc tutorials.',
                 architecture: ['Cohort Portal', 'Curriculum Engine', 'Project Submissions', 'Certificate Verifier'],
-                outcome: 'Created a structured digital workforce pipeline turning beginners into job-ready software engineers, AI builders, and tech founders.',
+                outcome: 'Built a workforce pipeline turning beginners into job-ready engineers, AI builders, and founders.',
                 features: [
                     'Structured cohort admissions & onboarding',
                     'Hands-on software, AI & no-code curriculum tracks',
