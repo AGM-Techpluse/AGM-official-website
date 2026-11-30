@@ -112,7 +112,7 @@
 
         html {
             scroll-behavior: smooth;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body {
@@ -120,7 +120,7 @@
             color: var(--text-inverse);
             font-family: var(--font-body);
             font-weight: 400;
-            overflow-x: hidden;
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
@@ -260,14 +260,18 @@
         .mobile-menu-toggle {
             display: none;
             background: transparent;
-            border: 1px solid rgba(15, 17, 55, 0.14);
+            border: none;
             color: var(--bg-primary);
-            width: 44px;
-            height: 44px;
+            padding: 0.25rem;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
+            font-size: 1.5rem;
+            line-height: 1;
             cursor: pointer;
+        }
+
+        .menu-btn {
+            display: none;
         }
 
         .mobile-sidebar {
@@ -1536,6 +1540,7 @@
             font-family: var(--font-mono);
             font-size: var(--text-xs);
             color: var(--text-muted);
+            cursor: pointer;
             transition: color 0.3s ease;
         }
 
@@ -1557,23 +1562,39 @@
         }
 
         .pf-process-chapters {
+            position: relative;
             display: flex;
             flex-direction: column;
-            gap: var(--space-6);
+            gap: 3.75rem;
         }
 
         .pf-chapter {
-            background: #f8f9fc;
-            border: 1px solid rgba(15, 17, 55, 0.1);
+            position: sticky;
+            top: calc(116px + var(--stack-index, 0) * 18px);
+            z-index: calc(10 + var(--stack-index, 0));
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid rgba(15, 17, 55, 0.12);
             padding: var(--space-9);
-            transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+            box-shadow: 0 -10px 26px -18px rgba(1, 1, 92, 0.16), 0 18px 40px -18px rgba(1, 1, 92, 0.12);
+            transform-origin: center top;
+            transform: scale(var(--stack-scale, 1));
+            filter: brightness(var(--stack-brightness, 1));
+            will-change: transform, filter;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
+
+        .pf-chapter:nth-child(1) { --stack-index: 0; }
+        .pf-chapter:nth-child(2) { --stack-index: 1; }
+        .pf-chapter:nth-child(3) { --stack-index: 2; }
+        .pf-chapter:nth-child(4) { --stack-index: 3; }
 
         .pf-chapter.active {
             border-color: var(--color-accent-base);
-            background: #ffffff;
-            transform: translateX(6px);
-            box-shadow: 0 18px 40px -16px rgba(1, 1, 92, 0.14);
+            box-shadow: 0 -10px 26px -18px rgba(1, 1, 92, 0.16), 0 22px 46px -16px rgba(1, 1, 92, 0.18);
         }
 
         .pf-chapter-num {
@@ -2045,6 +2066,13 @@
             .pf-process-sticky {
                 position: static;
             }
+            .pf-process-chapters {
+                gap: 2.75rem;
+            }
+            .pf-chapter {
+                top: calc(88px + var(--stack-index, 0) * 14px);
+                min-height: 195px;
+            }
             .pf-live-float {
                 left: 12px;
                 right: 12px;
@@ -2188,6 +2216,10 @@
                 opacity: 1;
                 transform: none;
             }
+            .pf-chapter {
+                transform: none !important;
+                filter: none !important;
+            }
         }
     </style>
 </head>
@@ -2211,7 +2243,8 @@
                 </ul>
             </nav>
             <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false">
-                <i class="bi bi-list"></i>
+                <i class="bi bi-menu-button" id="closedMenuBtn"></i>
+                <i class="bi bi-menu-button-fill menu-btn" id="openMenuBtn"></i>
             </button>
         </div>
     </header>
@@ -2746,6 +2779,8 @@
            ========================================================= */
         const header = document.getElementById('siteHeader');
         const mobileToggle = document.getElementById('mobileMenuToggle');
+        const closedMenuBtn = document.getElementById('closedMenuBtn');
+        const openMenuBtn = document.getElementById('openMenuBtn');
         const mobileSidebar = document.getElementById('mobileSidebar');
         const mobileBackdrop = document.getElementById('mobileBackdrop');
         const closeSidebar = document.getElementById('closeSidebar');
@@ -2759,9 +2794,15 @@
             mobileBackdrop.classList.toggle('active', open);
             document.body.classList.toggle('no-scroll', open);
             mobileToggle.setAttribute('aria-expanded', String(open));
+            if (closedMenuBtn && openMenuBtn) {
+                closedMenuBtn.classList.toggle('menu-btn', open);
+                openMenuBtn.classList.toggle('menu-btn', !open);
+            }
         }
 
-        mobileToggle.addEventListener('click', () => setSidebar(true));
+        mobileToggle.addEventListener('click', () => {
+            setSidebar(!mobileSidebar.classList.contains('mobile-sidebar-active'));
+        });
         closeSidebar.addEventListener('click', () => setSidebar(false));
         mobileBackdrop.addEventListener('click', () => setSidebar(false));
 
@@ -3165,22 +3206,77 @@
         });
 
         /* =========================================================
-           7. STICKY SCROLLYTELLING PROCESS OBSERVER
+           7. STICKY STACKING CARD DECK & SCROLL PROGRESS
            ========================================================= */
-        const chapters = document.querySelectorAll('.pf-chapter');
-        const progSteps = document.querySelectorAll('.pf-prog-step');
+        const chaptersContainer = document.querySelector('.pf-process-chapters');
+        const chapters = Array.from(document.querySelectorAll('.pf-chapter'));
+        const progSteps = Array.from(document.querySelectorAll('.pf-prog-step'));
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let stackRafId = null;
 
-        const chapterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const idx = entry.target.dataset.chapter;
-                    chapters.forEach(c => c.classList.toggle('active', c.dataset.chapter === idx));
-                    progSteps.forEach(s => s.classList.toggle('active', s.dataset.step === idx));
+        function updateProcessStack() {
+            stackRafId = null;
+            if (!chapters.length) return;
+
+            let activeIdx = 0;
+
+            chapters.forEach((card, i) => {
+                const stickyTop = parseFloat(getComputedStyle(card).top) || 116;
+                const rect = card.getBoundingClientRect();
+
+                if (rect.top <= stickyTop + 48) {
+                    activeIdx = i;
                 }
-            });
-        }, { rootMargin: '-35% 0px -45% 0px' });
 
-        chapters.forEach(ch => chapterObserver.observe(ch));
+                if (prefersReducedMotion) return;
+
+                let depth = 0;
+                for (let j = i + 1; j < chapters.length; j++) {
+                    const nextCard = chapters[j];
+                    const nextStickyTop = parseFloat(getComputedStyle(nextCard).top) || (stickyTop + 18);
+                    const nextTop = nextCard.getBoundingClientRect().top;
+                    const travel = Math.max(nextCard.offsetHeight * 0.85, 160);
+                    const progress = Math.min(Math.max((nextStickyTop + travel - nextTop) / travel, 0), 1);
+                    depth += progress;
+                }
+
+                const scale = Math.max(0.88, 1 - depth * 0.032);
+                const brightness = Math.max(0.91, 1 - depth * 0.025);
+                card.style.setProperty('--stack-scale', scale.toFixed(4));
+                card.style.setProperty('--stack-brightness', brightness.toFixed(4));
+            });
+
+            chapters.forEach((c, idx) => c.classList.toggle('active', idx === activeIdx));
+            progSteps.forEach((s, idx) => s.classList.toggle('active', idx === activeIdx));
+        }
+
+        function scheduleStackUpdate() {
+            if (stackRafId === null) {
+                stackRafId = requestAnimationFrame(updateProcessStack);
+            }
+        }
+
+        window.addEventListener('scroll', scheduleStackUpdate, { passive: true });
+        window.addEventListener('resize', scheduleStackUpdate, { passive: true });
+
+        progSteps.forEach((step, idx) => {
+            step.addEventListener('click', () => {
+                if (!chaptersContainer || !chapters[idx]) return;
+                const gapPx = parseFloat(getComputedStyle(chaptersContainer).rowGap) || 60;
+                const containerDocTop = chaptersContainer.getBoundingClientRect().top + window.scrollY;
+                let offset = 0;
+                for (let k = 0; k < idx; k++) {
+                    offset += chapters[k].offsetHeight + gapPx;
+                }
+                const targetStickyTop = parseFloat(getComputedStyle(chapters[idx]).top) || 116;
+                window.scrollTo({
+                    top: containerDocTop + offset - targetStickyTop + 2,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+            });
+        });
+
+        updateProcessStack();
     })();
     </script>
 </body>
