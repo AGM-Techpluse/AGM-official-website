@@ -1,0 +1,12 @@
+# Ignore everything in the root directory
+/*
+
+# Allow .gitignore itself (optional, recommended)
+!.gitignore
+
+# Allow all HTML files in the root directory
+!/*.html
+
+# Allow the assets and includes folders and everything inside them
+!/assets/
+!/includes/

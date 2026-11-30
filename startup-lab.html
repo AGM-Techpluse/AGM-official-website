@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Lab - AGM Techpluse HUB</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@400,500,600,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/startup-lab.css?v=2">
+    <link rel="stylesheet" href="assets/css/custom-spacing.css?v=2">
+    <link rel="stylesheet" href="assets/css/custom-color.css?v=2">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-primary">
+            <div class="logo">
+                <img src="assets/images/logo/logo-horizontal-navy.png" alt="AGM Techpluse Logo">
+            </div>
+            <div class="header-navs">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="bi bi-menu-button" id="closedMenuBtn"></i>
+                <i class="bi bi-menu-button-fill menu-btn" id="openMenuBtn"></i>
+            </div>
+        </div>
+        <div class="mobile-sidebar" id="mobileSidebar">
+            <div class="mobile-sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="assets/images/logo/logomark-orange.png" alt="AGM Techpluse">
+                </div>
+                <div><i class="bi bi-x" id="closeSidebar"></i></div>
+            </div>
+            <div class="mobile-sidebar-navs">
+                <div><a href="index.html">Home</a></div>
+                <div><a href="about.html">About Us</a></div>
+                <div><a href="services.html">Our Services</a></div>
+                <div><a href="contact.html">Contact Us</a></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO — dark, high-energy ===== -->
+        <section class="sl-hero">
+            <div class="sl-hero-noise" aria-hidden="true"></div>
+            <div class="sl-hero-watermark" aria-hidden="true">
+                <img src="assets/images/logo/agm-startuplab-logo.png" alt="">
+            </div>
+
+            <div class="sl-hero-content reveal">
+                <div class="sl-breadcrumb">
+                    <a href="index.html">Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Startup Lab</span>
+                </div>
+                <span class="sl-eyebrow">Arm 03 · Startup & Venture Development</span>
+                <h1 class="sl-hero-title">
+                    Your Idea<br>
+                    Deserves a<br>
+                    <span class="sl-accent-block">Real Shot.</span>
+                </h1>
+                <p class="sl-hero-sub">
+                    AGM Startup Lab is where ideas become ventures. We provide the incubation, acceleration, 
+                    mentorship, and funding access that South-South founders need to build startups that last
+                    and scale.
+                </p>
+                <div class="sl-hero-actions">
+                    <a href="#apply" class="sl-btn-primary">
+                        Apply to the Programme <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#what-we-offer" class="sl-btn-ghost">
+                        What We Offer <i class="bi bi-arrow-down"></i>
+                    </a>
+                </div>
+
+                <div class="sl-partners-line">
+                    <span class="sl-partners-label">In Collaboration With</span>
+                    <img src="assets/images/partners/ihatch-logo.png" alt="iHatch" class="sl-partner-logo">
+                    <img src="assets/images/partners/ondi-logo.png" alt="ONDI" class="sl-partner-logo">
+                    <span class="sl-partners-note">&amp; other incubation and acceleration partners and programmes</span>
+                </div>
+            </div>
+
+            <!-- Metric strip -->
+            <div class="sl-hero-metrics reveal">
+                <div class="sl-metric">
+                    <span class="sl-metric-num">3</span>
+                    <span class="sl-metric-label">Programme Phases</span>
+                </div>
+                <div class="sl-metric-div"></div>
+                <div class="sl-metric">
+                    <span class="sl-metric-num">12 wks</span>
+                    <span class="sl-metric-label">Core Duration</span>
+                </div>
+                <div class="sl-metric-div"></div>
+                <div class="sl-metric">
+                    <span class="sl-metric-num">360°</span>
+                    <span class="sl-metric-label">Founder Support</span>
+                </div>
+                <div class="sl-metric-div"></div>
+                <div class="sl-metric">
+                    <span class="sl-metric-num">S/S</span>
+                    <span class="sl-metric-label">South-South First</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== THE PROBLEM FOUNDERS FACE — white ===== -->
+        <section class="sl-problem">
+            <div class="sl-problem-inner">
+                <div class="sl-problem-text reveal">
+                    <span class="sl-eyebrow">Why This Exists</span>
+                    <h2>Founders in Bayelsa Are Not Lacking Ideas.<br>They're Lacking Systems.</h2>
+                    <p>There is no shortage of entrepreneurs across the South-South. Every day, people with sharp instincts, real market insights, and genuine ambition are attempting to build. But the ecosystem around them makes it harder than it needs to be.</p>
+                    <p>No structured support. No mentors who've done it. No technical co-founders. No clear path to funding. No community of peers building alongside you. AGM Startup Lab exists to fix every one of those problems, in one place.</p>
+                </div>
+                <div class="sl-problem-cards reveal">
+                    <div class="sl-pain-card">
+                        <i class="bi bi-x-circle"></i>
+                        <span>Building in isolation, no founder community</span>
+                    </div>
+                    <div class="sl-pain-card">
+                        <i class="bi bi-x-circle"></i>
+                        <span>No access to technical support or co-founders</span>
+                    </div>
+                    <div class="sl-pain-card">
+                        <i class="bi bi-x-circle"></i>
+                        <span>Ideas stuck at MVP, no incubation structure</span>
+                    </div>
+                    <div class="sl-pain-card">
+                        <i class="bi bi-x-circle"></i>
+                        <span>No clear path to funding or investor access</span>
+                    </div>
+                    <div class="sl-pain-card">
+                        <i class="bi bi-x-circle"></i>
+                        <span>Mentors are absent or inaccessible</span>
+                    </div>
+                    <div class="sl-pain-card">
+                        <i class="bi bi-x-circle"></i>
+                        <span>Scaling without strategy or systems</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WHAT WE OFFER — dark, bento grid ===== -->
+        <section class="sl-offer" id="what-we-offer">
+            <div class="sl-offer-inner">
+                <div class="sl-offer-header reveal">
+                    <span class="sl-eyebrow sl-eyebrow--light">What We Offer</span>
+                    <h2>Everything a Founder<br>Needs in One Ecosystem</h2>
+                    <p>Five pillars of support, structured to take you from raw idea to fundable, scalable startup.</p>
+                </div>
+
+                <div class="sl-offer-bento">
+
+                    <div class="sl-offer-tile sl-offer-tile--lg reveal">
+                        <div class="sl-offer-tile-icon"><i class="bi bi-house-gear-fill"></i></div>
+                        <h3>Incubation</h3>
+                        <p>A structured home for early-stage ideas. We provide workspace, a defined programme timeline, peer cohorts, and the framework to take your concept through idea validation, business model design, and prototype development.</p>
+                        <div class="sl-offer-tile-detail">
+                            <span><i class="bi bi-check2"></i> Idea validation frameworks</span>
+                            <span><i class="bi bi-check2"></i> Business model canvas</span>
+                            <span><i class="bi bi-check2"></i> Prototype development</span>
+                            <span><i class="bi bi-check2"></i> Cohort peer network</span>
+                        </div>
+                    </div>
+
+                    <div class="sl-offer-tile reveal">
+                        <div class="sl-offer-tile-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                        <h3>Startup Acceleration</h3>
+                        <p>For startups past early stage. Intensive growth support: product refinement, customer acquisition strategy, revenue modelling, and investor readiness.</p>
+                    </div>
+
+                    <div class="sl-offer-tile reveal">
+                        <div class="sl-offer-tile-icon"><i class="bi bi-person-video3"></i></div>
+                        <h3>Founder Mentorship</h3>
+                        <p>One-on-one access to seasoned entrepreneurs, domain experts, and investors. Weekly office hours, structured mentorship sessions, and peer accountability.</p>
+                    </div>
+
+                    <div class="sl-offer-tile reveal">
+                        <div class="sl-offer-tile-icon"><i class="bi bi-code-square"></i></div>
+                        <h3>MVP Development</h3>
+                        <p>Direct connection to AGM Labs for technical execution. No-code, low-code, or full engineering support to build your product, fast, clean, and at startup pace.</p>
+                    </div>
+
+                    <div class="sl-offer-tile sl-offer-tile--accent reveal">
+                        <div class="sl-offer-tile-icon"><i class="bi bi-currency-dollar"></i></div>
+                        <h3>Funding Access</h3>
+                        <p>Investor introductions, pitch preparation, grant application support, and connections to funding networks active in Nigeria and across Africa. We help you get investor-ready, and get in front of the right people.</p>
+                        <div class="sl-offer-tile-detail">
+                            <span><i class="bi bi-check2"></i> Pitch deck preparation</span>
+                            <span><i class="bi bi-check2"></i> Demo day participation</span>
+                            <span><i class="bi bi-check2"></i> Investor introductions</span>
+                            <span><i class="bi bi-check2"></i> Grant sourcing support</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== THE THREE PHASES — white, editorial timeline ===== -->
+        <section class="sl-phases">
+            <div class="sl-phases-inner">
+                <div class="sl-phases-header reveal">
+                    <span class="sl-eyebrow">The Programme</span>
+                    <h2>Three Phases.<br>One Clear Path Forward.</h2>
+                    <p>The Startup Lab runs as a structured programme with three distinct phases, each with defined goals, deliverables, and support systems.</p>
+                </div>
+
+                <div class="sl-phases-timeline">
+
+                    <div class="sl-phase reveal">
+                        <div class="sl-phase-marker">
+                            <div class="sl-phase-num">01</div>
+                            <div class="sl-phase-line"></div>
+                        </div>
+                        <div class="sl-phase-body">
+                            <div class="sl-phase-tag">Weeks 1–4</div>
+                            <h3>Foundation & Validation</h3>
+                            <p>We start with the fundamentals. You define the problem you're solving, validate the market, develop your initial business model, and build your first prototype or MVP concept.</p>
+                            <div class="sl-phase-deliverables">
+                                <h4>Key Deliverables</h4>
+                                <ul>
+                                    <li><i class="bi bi-arrow-right-short"></i> Validated problem statement</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Market research & customer interviews</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Business model canvas</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Initial prototype / MVP wireframe</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sl-phase-visual">
+                            <img
+                                src="assets/images/photos/mentorship-roundtable.jpg"
+                                alt="Foundation phase: building the base"
+                                loading="lazy"
+                                onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80&auto=format&fit=crop'"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="sl-phase sl-phase--flip reveal">
+                        <div class="sl-phase-marker">
+                            <div class="sl-phase-num">02</div>
+                            <div class="sl-phase-line"></div>
+                        </div>
+                        <div class="sl-phase-body">
+                            <div class="sl-phase-tag">Weeks 5–10</div>
+                            <h3>Build & Test</h3>
+                            <p>Build your MVP, get it in front of real users, and iterate based on feedback. This is the engineering phase, where your product goes from concept to functional reality.</p>
+                            <div class="sl-phase-deliverables">
+                                <h4>Key Deliverables</h4>
+                                <ul>
+                                    <li><i class="bi bi-arrow-right-short"></i> Working MVP product</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> User testing results & iterations</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Early adopter feedback loop</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Revenue model tested</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sl-phase-visual">
+                            <img
+                                src="assets/images/photos/developer-coding.jpg"
+                                alt="Build phase: engineering the product"
+                                loading="lazy"
+                                onerror="this.src='https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80&auto=format&fit=crop'"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="sl-phase reveal">
+                        <div class="sl-phase-marker">
+                            <div class="sl-phase-num">03</div>
+                            <div class="sl-phase-line sl-phase-line--last"></div>
+                        </div>
+                        <div class="sl-phase-body">
+                            <div class="sl-phase-tag">Weeks 11–12 + Beyond</div>
+                            <h3>Scale & Launch</h3>
+                            <p>Pitch your startup at Demo Day, get introduced to investors and partners, and launch to the public with the full AGM ecosystem behind you: communities, press, and network.</p>
+                            <div class="sl-phase-deliverables">
+                                <h4>Key Deliverables</h4>
+                                <ul>
+                                    <li><i class="bi bi-arrow-right-short"></i> Investor-ready pitch deck</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Demo Day presentation</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Launch & GTM strategy</li>
+                                    <li><i class="bi bi-arrow-right-short"></i> Investor & partner introductions</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sl-phase-visual">
+                            <img
+                                src="assets/images/ecosystem/startup-lab.jpg"
+                                alt="Launch phase: going to market"
+                                loading="lazy"
+                                onerror="this.src='https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80&auto=format&fit=crop'"
+                            >
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WHO SHOULD APPLY — dark ===== -->
+        <section class="sl-who">
+            <div class="sl-who-inner">
+                <div class="sl-who-header reveal">
+                    <span class="sl-eyebrow sl-eyebrow--light">Is This For You?</span>
+                    <h2>Who Should Apply</h2>
+                    <p>We're open to founders at different stages, but we look for specific qualities and commitment levels. Here's who thrives in the Startup Lab.</p>
+                </div>
+
+                <div class="sl-who-grid">
+                    <div class="sl-who-card reveal">
+                        <div class="sl-who-icon"><i class="bi bi-lightbulb-fill"></i></div>
+                        <h3>Idea-Stage Founders</h3>
+                        <p>You have a clear problem you want to solve and a hypothesis for how to solve it, but you haven't built anything yet. The incubation phase is built for you.</p>
+                        <div class="sl-who-stage sl-who-stage--idea">Incubation Track</div>
+                    </div>
+                    <div class="sl-who-card sl-who-card--featured reveal">
+                        <div class="sl-who-icon"><i class="bi bi-tools"></i></div>
+                        <h3>MVP-Stage Startups</h3>
+                        <p>You've built something and have some early users or revenue, but you need structure, mentorship, and resources to grow it into a real business. The acceleration track is for you.</p>
+                        <div class="sl-who-stage sl-who-stage--mvp">Acceleration Track</div>
+                    </div>
+                    <div class="sl-who-card reveal">
+                        <div class="sl-who-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        <h3>Growth-Stage Teams</h3>
+                        <p>You have product-market fit and are ready to scale, but need investor access, strategic mentorship, and ecosystem connections to move to the next level.</p>
+                        <div class="sl-who-stage sl-who-stage--growth">Growth Track</div>
+                    </div>
+                </div>
+
+                <!-- Eligibility criteria -->
+                <div class="sl-eligibility reveal">
+                    <h3>Basic Eligibility</h3>
+                    <div class="sl-eligibility-grid">
+                        <div class="sl-elig-item">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Based in Bayelsa or the South-South (or willing to participate remotely)</span>
+                        </div>
+                        <div class="sl-elig-item">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Technology-enabled idea or business, not necessarily a tech company</span>
+                        </div>
+                        <div class="sl-elig-item">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Committed to the full 12-week programme duration</span>
+                        </div>
+                        <div class="sl-elig-item">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Working as a team of at least 2 (solo founders welcome, we'll help you find co-founders)</span>
+                        </div>
+                        <div class="sl-elig-item">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Solving a real problem with a defined target market</span>
+                        </div>
+                        <div class="sl-elig-item">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Willing to be coached, challenged, and held accountable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WHAT YOU GET — white, detailed benefits ===== -->
+        <section class="sl-benefits">
+            <div class="sl-benefits-inner">
+                <div class="sl-benefits-header reveal">
+                    <span class="sl-eyebrow">The Full Package</span>
+                    <h2>What You Get When<br>You Join</h2>
+                </div>
+                <div class="sl-benefits-grid">
+                    <div class="sl-benefit-card reveal">
+                        <div class="sl-benefit-num">01</div>
+                        <div class="sl-benefit-icon"><i class="bi bi-calendar-week"></i></div>
+                        <h3>Weekly Workshops</h3>
+                        <p>Structured sessions on product, marketing, finance, fundraising, tech, and operations, taught by practitioners who've built and scaled businesses.</p>
+                    </div>
+                    <div class="sl-benefit-card reveal">
+                        <div class="sl-benefit-num">02</div>
+                        <div class="sl-benefit-icon"><i class="bi bi-person-check-fill"></i></div>
+                        <h3>1:1 Mentorship</h3>
+                        <p>Dedicated mentor assigned to your startup. Regular sessions, direct feedback on your strategy, and introductions to the right people at the right time.</p>
+                    </div>
+                    <div class="sl-benefit-card reveal">
+                        <div class="sl-benefit-num">03</div>
+                        <div class="sl-benefit-icon"><i class="bi bi-code-slash"></i></div>
+                        <h3>Technical Support</h3>
+                        <p>Priority access to AGM Labs for MVP development, AI integration, and technical architecture guidance, at programme rates, not market rates.</p>
+                    </div>
+                    <div class="sl-benefit-card reveal">
+                        <div class="sl-benefit-num">04</div>
+                        <div class="sl-benefit-icon"><i class="bi bi-building"></i></div>
+                        <h3>Co-Working Space</h3>
+                        <p>Access to the AGM Techpluse hub, a professional, collaborative environment to work from, meet clients, and connect with the broader ecosystem.</p>
+                    </div>
+                    <div class="sl-benefit-card reveal">
+                        <div class="sl-benefit-num">05</div>
+                        <div class="sl-benefit-icon"><i class="bi bi-mic-fill"></i></div>
+                        <h3>Demo Day</h3>
+                        <p>Pitch your startup to a room of investors, partners, government officials, and media. Your first big moment of public visibility and investor exposure.</p>
+                    </div>
+                    <div class="sl-benefit-card reveal">
+                        <div class="sl-benefit-num">06</div>
+                        <div class="sl-benefit-icon"><i class="bi bi-person-hearts"></i></div>
+                        <h3>Alumni Network</h3>
+                        <p>Graduate into a growing community of South-South founders. Peer support, collaboration, referrals, and co-building opportunities that outlast the programme.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PHOTO STRIP ===== -->
+        <section class="sl-strip">
+            <div class="sl-strip-grid">
+                <div class="sl-strip-item sl-strip-item--tall">
+                    <img
+                        src="assets/images/photos/workshop-collaboration.jpg"
+                        alt="Startup Lab founders at work"
+                        loading="lazy"
+                        onerror="this.src='https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&q=80&auto=format&fit=crop'"
+                    >
+                </div>
+                <div class="sl-strip-item">
+                    <img
+                        src="assets/images/photos/classroom-projector-session.jpg"
+                        alt="Startup Lab workshop session"
+                        loading="lazy"
+                        onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80&auto=format&fit=crop'"
+                    >
+                </div>
+                <div class="sl-strip-item">
+                    <img
+                        src="assets/images/photos/team-coworking.jpg"
+                        alt="Founders collaborating"
+                        loading="lazy"
+                        onerror="this.src='https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&q=80&auto=format&fit=crop'"
+                    >
+                </div>
+                <div class="sl-strip-item sl-strip-item--tall">
+                    <img
+                        src="assets/images/photos/speaker-on-stage.jpg"
+                        alt="Demo day presentation"
+                        loading="lazy"
+                        onerror="this.src='https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80&auto=format&fit=crop'"
+                    >
+                </div>
+            </div>
+            <div class="sl-strip-overlay">
+                <p>"The South-South has never lacked builders. It just needed a place to build."</p>
+                <span>AGM Startup Lab · Founding Belief</span>
+            </div>
+        </section>
+
+        <!-- ===== FOUNDERS MARQUEE ===== -->
+        <!-- Cards are duplicated in markup (two identical .sl-founders-set blocks)
+             so the scroll loop is seamless -- update both sets together, or the
+             loop will visibly jump. -->
+        <section class="sl-founders">
+            <div class="sl-founders-header reveal">
+                <span class="sl-eyebrow">Real Founders</span>
+                <h2>Meet our Founders</h2>
+                <p>A growing wall of founders building through Startup Lab. Yours could be next.</p>
+            </div>
+            <div class="sl-founders-marquee">
+                <div class="sl-founders-track">
+                    <div class="sl-founders-set">
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-1.jpg" alt="Wornu Chizom, founder of Ryder Energy" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Wornu Chizom</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Ryder Energy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-2.jpg" alt="David Chukwuyem, founder of Polygon" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">David Chukwuyem</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Polygon</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-3.jpg" alt="Isarah Tarila David, founder of Offabuy" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Isarah Tarila David</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Offabuy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-4.jpg" alt="Unity Ghilemerziba, founder of Trio" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Unity Ghilemerziba</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Trio</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-5.jpg" alt="Puga, founder of DigiTech" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Puga</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>DigiTech</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sl-founders-set" aria-hidden="true">
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-1.jpg" alt="Wornu Chizom, founder of Ryder Energy" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Wornu Chizom</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Ryder Energy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-2.jpg" alt="David Chukwuyem, founder of Polygon" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">David Chukwuyem</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Polygon</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-3.jpg" alt="Isarah Tarila David, founder of Offabuy" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Isarah Tarila David</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Offabuy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-4.jpg" alt="Unity Ghilemerziba, founder of Trio" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Unity Ghilemerziba</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>Trio</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sl-founder-card">
+                            <div class="sl-founder-photo">
+                                <img src="assets/images/founders/founder-5.jpg" alt="Puga, founder of DigiTech" loading="lazy">
+                            </div>
+                            <div class="sl-founder-info">
+                                <div class="sl-founder-verified">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>Verified Founder</span>
+                                </div>
+                                <span class="sl-founder-label">Founder Name</span>
+                                <h3 class="sl-founder-name">Puga</h3>
+                                <div class="sl-founder-startup">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                    <span>DigiTech</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== APPLY CTA ===== -->
+        <section class="sl-apply" id="apply">
+            <div class="sl-apply-watermark" aria-hidden="true">
+                <img src="assets/images/logo/logomark-orange.png" alt="">
+            </div>
+            <div class="sl-apply-inner">
+                <div class="sl-apply-text reveal">
+                    <span class="sl-eyebrow sl-eyebrow--light">Applications Open</span>
+                    <h2>Apply to the<br>Next Cohort</h2>
+                    <p>We run cohorts on a rolling basis. Applications are reviewed within 7 business days. Accepted founders are notified with an onboarding pack and cohort schedule.</p>
+                    <div class="sl-apply-steps">
+                        <div class="sl-apply-step">
+                            <span class="sl-apply-step-num">01</span>
+                            <div>
+                                <strong>Submit your application</strong>
+                                <p>Fill in the form with your idea, stage, and what you need.</p>
+                            </div>
+                        </div>
+                        <div class="sl-apply-step">
+                            <span class="sl-apply-step-num">02</span>
+                            <div>
+                                <strong>Founder interview</strong>
+                                <p>A short 30-minute conversation with the Startup Lab team.</p>
+                            </div>
+                        </div>
+                        <div class="sl-apply-step">
+                            <span class="sl-apply-step-num">03</span>
+                            <div>
+                                <strong>Acceptance & onboarding</strong>
+                                <p>Accepted founders are onboarded into the next cohort start date.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sl-apply-form reveal">
+                    <div class="sl-form-card">
+                        <h3>Start Your Application</h3>
+                        <p class="sl-form-sub">Skip the form, reach out directly and we'll respond within 7 business days.</p>
+
+                        <a href="mailto:contact@agmtechpluse.net?subject=Startup%20Lab%20Application" class="sl-direct-card">
+                            <div class="sl-direct-icon"><i class="bi bi-envelope"></i></div>
+                            <div>
+                                <strong>Email Us</strong>
+                                <span>contact@agmtechpluse.net</span>
+                            </div>
+                            <i class="bi bi-arrow-right sl-direct-arrow"></i>
+                        </a>
+
+                        <a href="https://wa.me/2348168412612" class="sl-direct-card" target="_blank" rel="noopener">
+                            <div class="sl-direct-icon"><i class="bi bi-whatsapp"></i></div>
+                            <div>
+                                <strong>WhatsApp Us</strong>
+                                <span>+234 816 841 2612</span>
+                            </div>
+                            <i class="bi bi-arrow-right sl-direct-arrow"></i>
+                        </a>
+
+                        <p class="sl-form-note">
+                            <i class="bi bi-shield-check"></i>
+                            Applications are reviewed confidentially. We never share your idea.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ECOSYSTEM LINKS ===== -->
+        <section class="sl-ecosystem">
+            <div class="sl-eco-inner">
+                <div class="sl-eco-header reveal">
+                    <span class="sl-eyebrow">Stronger Together</span>
+                    <h2>Startup Lab + The Ecosystem</h2>
+                    <p>The Lab connects directly to the Academy for talent, Labs for engineering, and Communities for network and visibility.</p>
+                </div>
+                <div class="sl-eco-grid">
+                    <a href="agm-academy.html" class="sl-eco-card reveal">
+                        <div class="sl-eco-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                        <div>
+                            <h4>AGM Academy</h4>
+                            <p>Source trained developers, designers, and digital talent for your startup team.</p>
+                        </div>
+                        <i class="bi bi-arrow-right sl-eco-arrow"></i>
+                    </a>
+                    <a href="agm-labs.html" class="sl-eco-card reveal">
+                        <div class="sl-eco-icon"><i class="bi bi-code-slash"></i></div>
+                        <div>
+                            <h4>AGM Labs</h4>
+                            <p>Get technical co-founding support and engineering resources for your product build.</p>
+                        </div>
+                        <i class="bi bi-arrow-right sl-eco-arrow"></i>
+                    </a>
+                    <a href="agm-communities.html" class="sl-eco-card reveal">
+                        <div class="sl-eco-icon"><i class="bi bi-people-fill"></i></div>
+                        <div>
+                            <h4>AGM Communities</h4>
+                            <p>Launch into a network. Get visibility, early adopters, and beta users from day one.</p>
+                        </div>
+                        <i class="bi bi-arrow-right sl-eco-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="assets/images/logo/logo-horizontal-navy.png" alt="AGM-Techpluse Logo" class="footer-logo">
+                <p>Transforming Bayelsa and the South-South into a leading innovation economy.</p>
+                <div class="footer-socials">
+                    <a href="https://x.com/agm_techpluse" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://www.instagram.com/agm_techpluse?igsh=MXNkMjhoYTZmeHFyYQ%3D%3D&utm_source=qr" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@agm_techpluse?_r=1&_t=ZS-98UivICDbsL" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    <a href="https://www.facebook.com/share/1GjfdKoSt3/?mibextid=wwXIfr" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Ecosystem</h4>
+                <ul>
+                    <li><a href="agm-academy.html">AGM Academy</a></li>
+                    <li><a href="agm-labs.html">AGM Labs</a></li>
+                    <li><a href="startup-lab.html">Startup Lab</a></li>
+                    <li><a href="agm-communities.html">Communities</a></li>
+                    <li><a href="agm-insight-lab.html">Insight Lab</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="https://x.com/agm_techpluse">X</a></li>
+                    <li><a href="https://www.instagram.com/agm_techpluse?igsh=MXNkMjhoYTZmeHFyYQ%3D%3D&utm_source=qr">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@agm_techpluse?_r=1&_t=ZS-98UivICDbsL">TikTok</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AGM-Techpluse HUB. All rights reserved.</p>
+            <p class="footer-tagline">Building Tomorrow with Tech</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/mobileMenuToggle.js?v=2"></script>
+    <script src="assets/js/app.js?v=2"></script>
+    <script>
+    (function () {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // Stagger grids
+        ['.sl-offer-bento .sl-offer-tile',
+         '.sl-who-grid .sl-who-card',
+         '.sl-benefits-grid .sl-benefit-card',
+         '.sl-eco-grid .sl-eco-card',
+         '.sl-problem-cards .sl-pain-card',
+         '.sl-eligibility-grid .sl-elig-item'
+        ].forEach(sel => {
+            document.querySelectorAll(sel).forEach((el, i) => {
+                el.style.transitionDelay = `${(i % 3) * 80}ms`;
+            });
+        });
+
+        // Header scroll
+        window.addEventListener('scroll', () => {
+            document.querySelector('header')?.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+    })();
+    </script>
+</body>
+</html>

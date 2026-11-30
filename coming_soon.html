@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F8FAFC]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGM TechPluse | Phase 2.0 Initiated</title>
+    
+    <link rel="icon" type="image/png" href="agm-company-logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "bg-light": "#F8FAFC",
+                        "card-light": "#FFFFFF",
+                        "brand-blue": "#1E3A8A",     // AGM Corporate Blue
+                        "brand-gold": "#F59E0B",     // AGM Gold/Amber
+                        "brand-accent": "#60A5FA",   // Soft Light Blue
+                        "text-main": "#0F172A",      // Dark Slate
+                        "text-muted": "#64748B",     // Muted Slate
+                    },
+                    fontFamily: {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"],
+                        "mono": ["DM Mono", "monospace"],
+                    }
+                },
+            },
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+        /* Custom Crosshair Cursor */
+        body { cursor: crosshair; color: #0F172A; overflow-x: hidden; }
+        .cursor-dot {
+            width: 8px; height: 8px;
+            background: #1E3A8A; /* Brand Blue */
+            border-radius: 50%;
+            position: fixed; top: 0; left: 0;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-ring {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(30, 58, 138, 0.4);
+            border-radius: 50%;
+            position: fixed; top: 0; left: 0;
+            pointer-events: none; z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-active { width: 60px; height: 60px; background-color: rgba(245, 158, 11, 0.15); border-color: transparent; }
+
+        /* Ambient Aura Gradients (AGM Colors) */
+        .aura-bg {
+            position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+            background: #F8FAFC;
+        }
+        .aura-blob {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #DBEAFE; } /* Light Blue */
+        .blob-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: #FEF3C7; animation-delay: -5s; } /* Light Gold */
+        .blob-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: #BFDBFE; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 15%) scale(1.1); }
+        }
+
+        /* Glassmorphism Light */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 8px 32px 0 rgba(30, 58, 138, 0.05);
+        }
+
+        /* Horizontal Scroll Container (Desktop) */
+        .horizontal-scroll-wrapper { width: 400vw; display: flex; flex-wrap: nowrap; height: 100vh; align-items: center; }
+        .horizontal-panel { width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 5vw; }
+
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-blue selection:text-white">
+
+    <div class="aura-bg">
+        <div class="aura-blob blob-1"></div>
+        <div class="aura-blob blob-2"></div>
+        <div class="aura-blob blob-3"></div>
+    </div>
+    
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 glass-panel rounded-full px-6 py-3 flex items-center justify-between transition-transform duration-500" id="navbar">
+        <div class="flex items-center gap-2 cursor-none hover-trigger">
+            <img src="agm-company-logo.png" alt="AGM TechPluse Logo" class="h-10 w-auto object-contain">
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <div class="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-blue/10 border border-brand-blue/20">
+                <div class="size-2 rounded-full bg-brand-blue animate-pulse"></div>
+                <span class="font-mono text-xs text-brand-blue uppercase tracking-widest font-bold">System Building</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen w-full flex flex-col items-center justify-center text-center px-6 pt-32 pb-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1E3A8A08_1px,transparent_1px),linear-gradient(to_bottom,#1E3A8A08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl">
+            <p class="font-mono text-brand-blue font-bold text-sm md:text-base uppercase tracking-[0.3em] mb-6 decrypt-text">Phase 2.0 Initialization</p>
+            
+            <h1 class="text-5xl md:text-8xl lg:text-[7rem] font-black text-text-main tracking-tighter leading-[0.9] mb-8 hero-title overflow-hidden">
+                <span class="block transform translate-y-full">A New Era of</span>
+                <span class="block transform translate-y-full text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-gold pb-2">Digital Excellence.</span>
+            </h1>
+            
+            <p class="text-base md:text-xl text-text-muted font-mono max-w-2xl mx-auto mb-12 hero-desc opacity-0">
+                > We are upgrading our entire infrastructure to deliver a world-class digital agency experience. The new AGM TechPluse ecosystem is almost ready.
+            </p>
+            
+            <div class="hero-scroll-indicator opacity-0 flex flex-col items-center gap-3">
+                <span class="font-mono text-xs text-brand-gold font-bold uppercase tracking-widest">Discover What's Coming</span>
+                <div class="w-px h-16 bg-gradient-to-b from-brand-gold to-transparent animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="horizontal-section" class="relative overflow-hidden hidden md:block">
+        <div class="horizontal-scroll-wrapper" id="horizontal-wrapper">
+            
+            <div class="horizontal-panel">
+                <div class="max-w-5xl mx-auto w-full grid grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="font-mono text-brand-blue font-bold text-xs uppercase tracking-widest border border-brand-blue/20 bg-white px-3 py-1 rounded-full mb-6 inline-block shadow-sm">Module 01</span>
+                        <h2 class="text-5xl font-extrabold mb-6 text-text-main">Interactive Showcase.</h2>
+                        <p class="text-xl text-text-muted font-mono leading-relaxed">A completely reimagined portfolio demonstrating our custom Web, Mobile, and SaaS architectures, powered by GSAP WebGL interactions.</p>
+                    </div>
+                    <div class="glass-panel aspect-square rounded-[3rem] p-8 relative overflow-hidden group border border-brand-blue/10">
+                        <div class="absolute inset-0 bg-brand-blue/5 transform scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full blur-3xl"></div>
+                        <i class="ph-thin ph-monitor-play text-[150px] text-text-main/5 absolute -right-10 -bottom-10 group-hover:text-brand-blue/20 transition-colors duration-500"></i>
+                        <div class="relative z-10 flex flex-col gap-4">
+                            <div class="h-4 w-1/3 bg-brand-blue/20 rounded-full"></div>
+                            <div class="h-32 w-full bg-white rounded-2xl border border-text-main/5 shadow-sm"></div>
+                            <div class="h-32 w-full bg-white rounded-2xl border border-text-main/5 shadow-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="horizontal-panel">
+                <div class="max-w-5xl mx-auto w-full grid grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="font-mono text-brand-gold font-bold text-xs uppercase tracking-widest border border-brand-gold/30 bg-white px-3 py-1 rounded-full mb-6 inline-block shadow-sm">Module 02</span>
+                        <h2 class="text-5xl font-extrabold mb-6 text-text-main">AGM Academy Hub.</h2>
+                        <p class="text-xl text-text-muted font-mono leading-relaxed">Next-generation capacity building. A dedicated portal for youths and SMEs to seamlessly register for our tech bootcamps and access resources.</p>
+                    </div>
+                    <div class="glass-panel aspect-square rounded-[3rem] p-8 relative overflow-hidden group border border-brand-gold/20">
+                        <div class="absolute inset-0 bg-brand-gold/5 transform scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full blur-3xl"></div>
+                        <i class="ph-thin ph-student text-[150px] text-text-main/5 absolute -right-10 -bottom-10 group-hover:text-brand-gold/30 transition-colors duration-500"></i>
+                        <div class="relative z-10 grid grid-cols-2 gap-4 h-full">
+                            <div class="bg-white rounded-2xl border border-text-main/5 shadow-sm"></div>
+                            <div class="bg-white rounded-2xl border border-text-main/5 shadow-sm"></div>
+                            <div class="col-span-2 bg-white rounded-2xl border border-text-main/5 shadow-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="horizontal-panel">
+                <div class="max-w-5xl mx-auto w-full grid grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="font-mono text-brand-accent font-bold text-xs uppercase tracking-widest border border-brand-accent/30 bg-white px-3 py-1 rounded-full mb-6 inline-block shadow-sm">Infrastructure</span>
+                        <h2 class="text-5xl font-extrabold mb-6 text-text-main">Enterprise-Grade Backend.</h2>
+                        <p class="text-xl text-text-muted font-mono leading-relaxed">We are launching a proprietary Admin Control Centre powered by Laravel 11. Real-time proposal pipelines, automated invoicing, and unbreakable data security.</p>
+                    </div>
+                    <div class="glass-panel aspect-square rounded-[3rem] p-8 relative overflow-hidden group border border-brand-accent/30">
+                        <div class="absolute inset-0 bg-brand-accent/5 transform scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full blur-3xl"></div>
+                        <i class="ph-thin ph-database text-[150px] text-text-main/5 absolute -right-10 -bottom-10 group-hover:text-brand-accent/30 transition-colors duration-500"></i>
+                        <div class="relative z-10 font-mono text-xs text-brand-blue font-bold space-y-2 bg-white/50 backdrop-blur-sm p-4 rounded-xl border border-white/50 shadow-sm">
+                            <p>> Initializing Laravel v11.x...</p>
+                            <p>> Migrating Database Schemas...</p>
+                            <p class="text-green-600">> [OK] customer_transactions created.</p>
+                            <p class="text-green-600">> [OK] instalment_payments created.</p>
+                            <p>> Filament Admin Panel Online.</p>
+                            <div class="w-3 h-4 bg-brand-blue animate-pulse mt-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="horizontal-panel">
+                <div class="max-w-5xl mx-auto w-full text-center">
+                    <div class="mx-auto w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-md mb-8">
+                        <i class="ph-fill ph-lock-key text-5xl text-brand-gold"></i>
+                    </div>
+                    <h2 class="text-6xl md:text-8xl font-black mb-6 text-text-main">The Client Portal.</h2>
+                    <p class="text-2xl text-text-muted font-mono max-w-2xl mx-auto">Coming in v2.0. Total transparency. Track your project sprints, manage SLAs, and review active hosting services from a single dashboard.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="md:hidden py-12 px-4 relative z-10" id="mobile-scrolly-section">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black mb-4 text-text-main">What's Coming.</h2>
+            <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+        </div>
+        
+        <div class="relative pb-32">
+            
+            <div class="mobile-feature-card sticky top-24 glass-panel rounded-[2rem] p-8 border-t-4 border-t-brand-blue shadow-xl mb-12 origin-top">
+                <div class="mb-6 size-14 rounded-2xl bg-brand-blue/10 flex items-center justify-center text-brand-blue">
+                    <i class="ph-bold ph-monitor-play text-3xl"></i>
+                </div>
+                <span class="font-mono text-[10px] text-brand-blue font-bold uppercase tracking-widest border border-brand-blue/20 bg-white px-3 py-1 rounded-full mb-4 inline-block">Module 01</span>
+                <h3 class="text-3xl font-extrabold mb-3 text-text-main leading-tight">Interactive Showcase</h3>
+                <p class="text-text-muted font-mono text-sm leading-relaxed">A reimagined portfolio demonstrating our custom Web, Mobile, and SaaS architectures with premium interactions.</p>
+            </div>
+
+            <div class="mobile-feature-card sticky top-28 glass-panel rounded-[2rem] p-8 border-t-4 border-t-brand-gold shadow-xl mb-12 origin-top">
+                <div class="mb-6 size-14 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold">
+                    <i class="ph-bold ph-student text-3xl"></i>
+                </div>
+                <span class="font-mono text-[10px] text-brand-gold font-bold uppercase tracking-widest border border-brand-gold/30 bg-white px-3 py-1 rounded-full mb-4 inline-block">Module 02</span>
+                <h3 class="text-3xl font-extrabold mb-3 text-text-main leading-tight">AGM Academy Hub</h3>
+                <p class="text-text-muted font-mono text-sm leading-relaxed">A dedicated portal for youths to seamlessly register for our tech bootcamps, view schedules, and access training resources.</p>
+            </div>
+
+            <div class="mobile-feature-card sticky top-32 glass-panel rounded-[2rem] p-8 border-t-4 border-t-brand-accent shadow-xl mb-12 origin-top">
+                <div class="mb-6 size-14 rounded-2xl bg-brand-accent/10 flex items-center justify-center text-brand-accent">
+                    <i class="ph-bold ph-database text-3xl"></i>
+                </div>
+                <span class="font-mono text-[10px] text-brand-accent font-bold uppercase tracking-widest border border-brand-accent/30 bg-white px-3 py-1 rounded-full mb-4 inline-block">Infrastructure</span>
+                <h3 class="text-3xl font-extrabold mb-3 text-text-main leading-tight">Enterprise Backend</h3>
+                <p class="text-text-muted font-mono text-sm leading-relaxed">Powered by Laravel 11. Featuring real-time proposal pipelines, automated invoicing, and unbreakable data security.</p>
+            </div>
+
+            <div class="mobile-feature-card sticky top-36 glass-panel rounded-[2rem] p-8 border-t-4 border-t-text-main shadow-xl origin-top">
+                <div class="mb-6 size-14 rounded-2xl bg-text-main/5 flex items-center justify-center text-text-main">
+                    <i class="ph-bold ph-lock-key text-3xl"></i>
+                </div>
+                <span class="font-mono text-[10px] text-text-main font-bold uppercase tracking-widest border border-text-main/10 bg-white px-3 py-1 rounded-full mb-4 inline-block">Vision v2.0</span>
+                <h3 class="text-3xl font-extrabold mb-3 text-text-main leading-tight">The Client Portal</h3>
+                <p class="text-text-muted font-mono text-sm leading-relaxed">Track your project sprints, manage SLAs, and review active hosting services from a single transparent dashboard.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 md:py-32 px-4 md:px-6 relative z-10">
+        <div class="max-w-3xl mx-auto glass-panel border border-brand-blue/10 rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 text-center shadow-xl relative overflow-hidden bg-white/80">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-blue via-brand-gold to-brand-accent"></div>
+            
+            <i class="ph-fill ph-envelope-simple-open text-5xl text-brand-blue mb-6 drop-shadow-sm"></i>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-text-main">Be the first to know.</h2>
+            <p class="text-text-muted font-mono mb-10 max-w-md mx-auto text-sm md:text-base">Join the priority list. We will notify you the exact moment the new AGM TechPluse platform goes live.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                <input type="email" placeholder="Enter your email address" required
+                       class="flex-1 bg-white border border-text-main/10 rounded-full px-6 py-4 text-text-main font-mono text-sm focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all shadow-inner">
+                <button type="submit" class="bg-brand-blue text-white font-bold px-8 py-4 rounded-full hover:bg-text-main transition-colors hover-trigger magnetic shadow-md">
+                    Notify Me
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-text-main/5 text-center bg-white/50 backdrop-blur-md relative z-10">
+        <div class="flex items-center justify-center gap-2 mb-4">
+            <img src="agm-company-logo.png" alt="AGM TechPluse Logo" class="h-8 w-auto object-contain hover:scale-105 transition-transform">
+        </div>
+        <p class="font-mono text-[10px] md:text-xs text-text-muted uppercase tracking-widest">&copy; 2026 AGM TechPluse NG. System Architecture v2.0</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Lenis Smooth Scroll Initialization
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+                smooth: true,
+            });
+            function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+            requestAnimationFrame(raf);
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+            gsap.ticker.lagSmoothing(0);
+
+            // 2. Custom Cursor Logic (Desktop only)
+            if (window.innerWidth > 768) {
+                const cursorDot = document.querySelector('.cursor-dot');
+                const cursorRing = document.querySelector('.cursor-ring');
+                const hoverTriggers = document.querySelectorAll('.hover-trigger, button, input');
+
+                window.addEventListener('mousemove', (e) => {
+                    gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+                    gsap.to(cursorRing, { x: e.clientX, y: e.clientY, duration: 0.3, ease: "power2.out" });
+                });
+
+                hoverTriggers.forEach(trigger => {
+                    trigger.addEventListener('mouseenter', () => cursorRing.classList.add('cursor-active'));
+                    trigger.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-active'));
+                });
+            } else {
+                // Hide custom cursors on mobile
+                document.querySelector('.cursor-dot').style.display = 'none';
+                document.querySelector('.cursor-ring').style.display = 'none';
+            }
+
+            // 3. Magnetic Button Physics
+            const magnetics = document.querySelectorAll('.magnetic');
+            magnetics.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const h = rect.width / 2;
+                    const v = rect.height / 2;
+                    const x = e.clientX - rect.left - h;
+                    const y = e.clientY - rect.top - v;
+                    gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.5, ease: "power2.out" });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+                });
+            });
+
+            // 4. Hero Decrypt Text Animation
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+            const decryptText = document.querySelector('.decrypt-text');
+            const originalText = decryptText.innerText;
+            
+            let iteration = 0;
+            let interval = setInterval(() => {
+                decryptText.innerText = originalText.split("").map((letter, index) => {
+                    if(index < iteration) return originalText[index];
+                    return chars[Math.floor(Math.random() * chars.length)];
+                }).join("");
+                
+                if(iteration >= originalText.length) clearInterval(interval);
+                iteration += 1 / 2; 
+            }, 30);
+
+            // 5. Hero Entry Animations
+            const tl = gsap.timeline({delay: 0.5});
+            tl.to(".hero-title span", {
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "expo.out"
+            })
+            .to(".hero-desc", { opacity: 1, y: -20, duration: 1, ease: "power3.out" }, "-=0.6")
+            .to(".hero-scroll-indicator", { opacity: 1, duration: 1 }, "-=0.5");
+
+            // 6. Responsive Scroll Logic using GSAP matchMedia
+            let mm = gsap.matchMedia();
+            
+            // --- DESKTOP: Horizontal Scroll ---
+            mm.add("(min-width: 768px)", () => {
+                const horizontalSection = document.getElementById('horizontal-section');
+                const horizontalWrapper = document.getElementById('horizontal-wrapper');
+                
+                function getScrollAmount() {
+                    let wrapperWidth = horizontalWrapper.scrollWidth;
+                    return -(wrapperWidth - window.innerWidth);
+                }
+
+                const tween = gsap.to(horizontalWrapper, {
+                    x: getScrollAmount,
+                    ease: "none"
+                });
+
+                ScrollTrigger.create({
+                    trigger: horizontalSection,
+                    start: "top top",
+                    end: () => `+=${getScrollAmount() * -1}`,
+                    pin: true,
+                    animation: tween,
+                    scrub: 1, 
+                    invalidateOnRefresh: true
+                });
+            });
+
+            // --- MOBILE: Sticky Card Stacking ---
+            mm.add("(max-width: 767px)", () => {
+                const cards = gsap.utils.toArray('.mobile-feature-card');
+                
+                cards.forEach((card, index) => {
+                    // Initial slide-up reveal
+                    gsap.from(card, {
+                        y: 100,
+                        opacity: 0,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 90%",
+                            toggleActions: "play none none reverse"
+                        }
+                    });
+
+                    // 3D Depth effect: Scale down and blur when the NEXT card scrolls over it
+                    if (index < cards.length - 1) {
+                        gsap.to(card, {
+                            scale: 0.9,
+                            opacity: 0.4,
+                            filter: "blur(4px)",
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: cards[index + 1],
+                                start: "top 75%", // Triggers when the next card is 75% down the viewport
+                                end: "top 30%",   // Ends when the next card reaches its sticky position
+                                scrub: true
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
